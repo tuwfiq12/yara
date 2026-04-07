@@ -1,0 +1,144 @@
+/* ================= إعدادات عامة ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+    user-select: none; /* منع تحديد النصوص */
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* منع ظهور أشرطة التمرير عند هروب الأزرار */
+}
+
+/* حاوية الشاشات */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    display: none; /* مخفية افتراضياً */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px;
+}
+
+/* إظهار الشاشة النشطة */
+.active-screen {
+    display: flex;
+}
+
+/* ================= ألوان الخلفيات ================= */
+#screen1 { background-color: #ffffff; }
+#screen2 { background: linear-gradient(to bottom, #ff4d4d, #ffffff); }
+#screen3 { background: linear-gradient(to bottom, #4dff4d, #ffffff); }
+#screen4 { background: linear-gradient(to bottom, #ff99cc, #ffffff); }
+#screen5 { background-color: #ffffff; }
+#screen6 { background-color: #ffffff; }
+
+/* ================= تنسيق النصوص 3D ================= */
+.text-3d {
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 0 5px 10px rgba(0,0,0,.25);
+}
+
+.text-3d.red-blood {
+    color: #8a0303;
+    text-shadow: 0 1px 0 #5c0000, 0 2px 0 #4a0000, 0 3px 0 #380000, 0 5px 10px rgba(0,0,0,.4);
+}
+
+.question {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.question.green-text {
+    color: #008000;
+}
+
+/* ================= تنسيق الأزرار ================= */
+/* حاوية الخيارات: Flexbox لصف الأزرار بانتظام */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+    position: relative; /* مهم جداً لحركة الأزرار */
+    min-height: 200px;
+}
+
+.btn {
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 10;
+    width: 250px; /* حجم ثابت موحد لجميع الأزرار */
+    height: 70px;
+    transition: transform 0.1s, box-shadow 0.1s; /* إزالة أي تأثير zoom */
+}
+
+/* تأثير الزر ثلاثي الأبعاد */
+.btn-3d {
+    box-shadow: 0 8px 0px darken(color, 20%), 0 15px 20px rgba(0,0,0,0.4);
+}
+
+/* تأثير الضغط على الزر للأسفل: لا يتغير الحجم، فقط ينضغط */
+.btn-3d:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0px transparent, 0 5px 10px rgba(0,0,0,0.4);
+}
+
+/* منع أي تأثير zoom عندmouseover */
+.btn:hover {
+    transform: none;
+}
+
+/* ألوان الأزرار المخصصة */
+.btn-red { background-color: #ff3333; color: white; box-shadow: 0 8px 0px #cc0000, 0 15px 20px rgba(0,0,0,0.4); }
+.btn-yellow { background-color: #ffcc00; color: #333; border: 3px solid #ffaa00; box-shadow: 0 8px 0px #cc8800, 0 15px 20px rgba(0,0,0,0.4); }
+.btn-blue { background-color: #ffffff; color: #333; border: 3px solid #0066cc; box-shadow: 0 8px 0px #004488, 0 15px 20px rgba(0,0,0,0.4); }
+.btn-green { background-color: #00cc44; color: white; box-shadow: 0 8px 0px #008822, 0 15px 20px rgba(0,0,0,0.4); }
+
+/* الصنف الخاص بالأزرار التي تهرب */
+.runaway {
+    position: relative;
+}
+
+/* ================= شاشة التناثر الأخيرة ================= */
+.scatter-text {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #333;
+    transition: all 2s ease-in-out; /* حركة التناثر */
+    display: inline-block;
+}
+
+/* كلاس التناثر الذي سيتم إضافته بالجافاسكريبت */
+.shatter {
+    transform: scale(3) rotate(15deg);
+    opacity: 0;
+    filter: blur(10px);
+    letter-spacing: 50px;
+}
+
+/* توافق مع الشاشات الصغيرة */
+@media (max-width: 600px) {
+    .text-3d { font-size: 2rem; }
+    .question { font-size: 1.3rem; }
+    .btn { font-size: 1.2rem; padding: 10px 20px; width: 180px; height: 60px; }
+    .scatter-text { font-size: 2.5rem; }
+}

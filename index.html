@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار معرفة يارا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="screen1" class="screen active-screen">
+        <button class="btn btn-red btn-3d" onclick="goToScreen(2)">ابدأ</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h1 class="text-3d">اختبار معرفة يارا</h1>
+        <p class="question">من اي الدولة الاقرب الى قلب يارا؟</p>
+        <div class="options-container">
+            <button class="btn btn-yellow btn-3d" onclick="goToScreen(3)">سوريا</button>
+            <button class="btn btn-yellow btn-3d runaway">سويسرا</button>
+            <button class="btn btn-yellow btn-3d runaway">فلسطين</button>
+            <button class="btn btn-yellow btn-3d runaway">اسكتلندا</button>
+        </div>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h1 class="text-3d">كنت اعلم 😊</h1>
+        <p class="question">من هي صديقة يارا المفضلة بينهم؟</p>
+        <div class="options-container">
+            <button class="btn btn-yellow btn-3d runaway">ياسمين</button>
+            <button class="btn btn-yellow btn-3d runaway">زين</button>
+            <button class="btn btn-yellow btn-3d" onclick="goToScreen(4)">هديل</button>
+            <button class="btn btn-yellow btn-3d runaway">شيماء</button>
+        </div>
+    </div>
+
+    <div id="screen4" class="screen">
+        <h1 class="text-3d" style="color: #ff3399;">كنت اعلم ايضا 😊</h1>
+        <p class="question">من افضل دكتورة مرت على يارا في تعليمها الجامعي؟</p>
+        <div class="options-container">
+            <button class="btn btn-blue btn-3d" onclick="goToScreen(5)">دكتورة اسراء</button>
+            <button class="btn btn-blue btn-3d runaway">دكتورة امال</button>
+            <button class="btn btn-blue btn-3d runaway">دكتورة اية</button>
+            <button class="btn btn-blue btn-3d runaway">دكتورة ثراء</button>
+        </div>
+    </div>
+
+    <div id="screen5" class="screen">
+        <h1 class="text-3d red-blood">انا اعلم انني سوف اموت 😢</h1>
+        <p class="question green-text">هل سوف تسامحينني؟</p>
+        <div class="options-container">
+            <button class="btn btn-green btn-3d" onclick="goToScreen(6)">نعم</button>
+            <button class="btn btn-red btn-3d runaway">لا</button>
+        </div>
+    </div>
+
+    <div id="screen6" class="screen">
+        <h1 id="finalText" class="scatter-text">نجونا باعجوبه</h1>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
